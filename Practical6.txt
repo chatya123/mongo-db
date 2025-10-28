@@ -1,0 +1,26 @@
+// Use employee database
+use employee
+
+// Insert sample data into emp_professional_details
+db.emp_professional_details.insertMany([
+  { emp_id: 1, emp_name: "Amit Sharma", designation: "Manager", salary: 8000, incentive: 2000, working_hours: 48 },
+  { emp_id: 2, emp_name: "Priya Singh", designation: "Software Engineer", salary: 7000, incentive: 1500, working_hours: 42 },
+  { emp_id: 3, emp_name: "Rahul Verma", designation: "Accountant", salary: 6000, incentive: 1000, working_hours: 40 },
+  { emp_id: 4, emp_name: "Sunita Patel", designation: "Manager", salary: 8500, incentive: 2500, working_hours: 50 },
+  { emp_id: 5, emp_name: "Ramesh Kumar", designation: "Clerk", salary: 5000, incentive: 500, working_hours: 38 },
+  { emp_id: 6, emp_name: "Neha Joshi", designation: "Software Engineer", salary: 7200, incentive: 1800, working_hours: 44 },
+  { emp_id: 7, emp_name: "Vikas Gupta", designation: "Accountant", salary: 6000, incentive: 1000, working_hours: 39 },
+  { emp_id: 8, emp_name: "Anita Desai", designation: "Manager", salary: 8200, incentive: 2100, working_hours: 46 },
+  { emp_id: 9, emp_name: "Suresh Reddy", designation: "Clerk", salary: 4800, incentive: 400, working_hours: 36 },
+  { emp_id: 10, emp_name: "Kavita Singh", designation: "Software Engineer", salary: 7000, incentive: 1600, working_hours: 43 }
+])
+
+
+// 1. Find all employees with designation "Clerk"
+db.emp_professional_details.find({ designation: "Clerk" })
+
+// 2. Minimum salary of employees with designation "Software Engineer"
+db.emp_professional_details.aggregate([
+  { $match: { designation: "Software Engineer" } },
+  { $group: { _id: null, minSalary: { $min: "$salary" } } }
+])

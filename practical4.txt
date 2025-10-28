@@ -1,0 +1,57 @@
+// Use employee database
+use employee
+
+// 10 records into emp_personal_details
+db.emp_personal_details.insertMany([
+  { emp_id: 1, emp_name: "Amit Sharma", emp_address: "Delhi", emp_DOB: "1962-03-15", emp_age: 63, emp_mobilenumber: "9876543210" },
+  { emp_id: 2, emp_name: "Priya Singh", emp_address: "Mumbai", emp_DOB: "1985-07-20", emp_age: 38, emp_mobilenumber: "9123456789" },
+  { emp_id: 3, emp_name: "Rahul Verma", emp_address: "Chennai", emp_DOB: "1978-01-05", emp_age: 45, emp_mobilenumber: "9988776655" },
+  { emp_id: 4, emp_name: "Sunita Patel", emp_address: "Ahmedabad", emp_DOB: "1990-11-12", emp_age: 33, emp_mobilenumber: "9876501234" },
+  { emp_id: 5, emp_name: "Ramesh Kumar", emp_address: "Kolkata", emp_DOB: "1982-05-30", emp_age: 41, emp_mobilenumber: "9654321876" },
+  { emp_id: 6, emp_name: "Neha Joshi", emp_address: "Pune", emp_DOB: "1995-09-15", emp_age: 28, emp_mobilenumber: "9876123456" },
+  { emp_id: 7, emp_name: "Vikas Gupta", emp_address: "Bangalore", emp_DOB: "1975-12-22", emp_age: 47, emp_mobilenumber: "9345678912" },
+  { emp_id: 8, emp_name: "Anita Desai", emp_address: "Hyderabad", emp_DOB: "1988-03-10", emp_age: 35, emp_mobilenumber: "9988775544" },
+  { emp_id: 9, emp_name: "Suresh Reddy", emp_address: "Chennai", emp_DOB: "1960-06-18", emp_age: 63, emp_mobilenumber: "9874512365" },
+  { emp_id: 10, emp_name: "Kavita Singh", emp_address: "Lucknow", emp_DOB: "1992-10-02", emp_age: 31, emp_mobilenumber: "9123450987" }
+])
+
+//  10 records into emp_professional_details
+db.emp_professional_details.insertMany([
+  { emp_id: 1, emp_name: "Amit Sharma", designation: "Manager", salary: 8000, incentive: 2000, working_hours: 48 },
+  { emp_id: 2, emp_name: "Priya Singh", designation: "Software Engineer", salary: 7000, incentive: 1500, working_hours: 42 },
+  { emp_id: 3, emp_name: "Rahul Verma", designation: "Accountant", salary: 6000, incentive: 1000, working_hours: 40 },
+  { emp_id: 4, emp_name: "Sunita Patel", designation: "Manager", salary: 8500, incentive: 2500, working_hours: 50 },
+  { emp_id: 5, emp_name: "Ramesh Kumar", designation: "Clerk", salary: 5000, incentive: 500, working_hours: 38 },
+  { emp_id: 6, emp_name: "Neha Joshi", designation: "Software Engineer", salary: 7200, incentive: 1800, working_hours: 44 },
+  { emp_id: 7, emp_name: "Vikas Gupta", designation: "Accountant", salary: 6000, incentive: 1000, working_hours: 39 },
+  { emp_id: 8, emp_name: "Anita Desai", designation: "Manager", salary: 8200, incentive: 2100, working_hours: 46 },
+  { emp_id: 9, emp_name: "Suresh Reddy", designation: "Clerk", salary: 4800, incentive: 400, working_hours: 36 },
+  { emp_id: 10, emp_name: "Kavita Singh", designation: "Software Engineer", salary: 7000, incentive: 1600, working_hours: 43 }
+])
+
+// 1. Update emp_personal_details: add field "status" = "retired" where emp_age > 60
+db.emp_personal_details.updateMany(
+  { emp_age: { $gt: 60 } },
+  { $set: { status: "retired" } }
+)
+
+// Show updated emp_personal_details with status field
+db.emp_personal_details.find({ emp_age: { $gt: 60 } })
+
+// 2. Update emp_professional_details: set incentive to 5000 for employees working more than 45 hours/week
+db.emp_professional_details.updateMany(
+  { working_hours: { $gt: 45 } },
+  { $set: { incentive: 5000 } }
+)
+
+// Show updated emp_professional_details with incentive 5000
+db.emp_professional_details.find({ incentive: 5000 })
+
+// 3. Add 1000 to salary for employees whose designation is "Accountant"
+db.emp_professional_details.updateMany(
+  { designation: "Accountant" },
+  { $inc: { salary: 1000 } }
+)
+
+// Show updated emp_professional_details for Accountants
+db.emp_professional_details.find({ designation: "Accountant" })

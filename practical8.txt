@@ -1,0 +1,36 @@
+# Step 1: Start MongoDB with replica set enabled (single node)
+mongod --port 27017 --dbpath /data/db1 --replSet rs0 --bind_ip localhost
+
+
+// Step 2: Connect to mongo shell on primary
+mongo --port 27017
+
+
+// Step 3: Initialize the replica set
+rs.initiate({
+  _id: "rs0",
+  members: [{ _id: 0, host: "localhost:27017" }]
+})
+
+rs.status()
+
+
+// Step 4: Use employee database
+use employee
+
+// Insert sample records into emp_personal_details collection
+db.emp_personal_details.insertMany([
+  { emp_id: 1, emp_name: "Amit Sharma", emp_address: "Delhi" },
+  { emp_id: 2, emp_name: "Priya Singh", emp_address: "Mumbai" }
+])
+
+
+// Step 5: Connect to the same node (acts as secondary here)
+// (In single node setup, primary and secondary are same)
+
+// Set read preference to secondary (for learning purpose)
+db.getMongo().setReadPref('secondary')
+
+
+// Read the inserted records from emp_personal_details
+db.emp_personal_details.find()

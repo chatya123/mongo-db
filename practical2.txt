@@ -1,0 +1,20 @@
+// Use the employee database 
+use employee
+
+// Create Collection emp_professional_details
+db.createCollection("emp_professional_details")
+
+// Insert One Record
+db.emp_professional_details.insertMany([
+  {
+    emp_id: 1,
+    emp_name: "Amit Sharma",
+    designation: "Manager",
+    salary: 8000,
+    incentive: 2000,
+    working_hours: 48
+  }
+])
+
+// To show the data in collection
+db.emp_professional_details.find()

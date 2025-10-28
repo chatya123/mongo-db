@@ -1,0 +1,26 @@
+// Create Database and Collections
+
+use employee
+
+// Create Collection emp_personal_details
+
+db.createCollection("emp_personal_details")
+
+
+// Insert One Record
+
+db.emp_personal_details.insertMany([
+  {
+    emp_id: 1,
+    emp_name: "Amit Sharma",
+    emp_address: "Delhi",
+    emp_DOB: ISODate("1962-03-15T00:00:00Z"),
+    emp_age: 63,
+    emp_mobilenumber: ["9876543210", "9823456789"]
+  }
+])
+
+
+// To show the data in collection
+
+db.emp_personal_details.find()

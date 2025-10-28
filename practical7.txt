@@ -1,0 +1,22 @@
+// To create database
+use employee
+
+// Insert sample data into emp_personal_details 
+db.emp_personal_details.insertMany([
+  { emp_id: 1, emp_name: "Amit Sharma", emp_address: "Delhi", emp_DOB: ISODate("1962-03-15T00:00:00Z"), emp_age: 63, emp_mobilenumber: ["9876543210", "9823456789"] },
+  { emp_id: 2, emp_name: "Priya Singh", emp_address: "Mumbai", emp_DOB: ISODate("1985-07-20T00:00:00Z"), emp_age: 38, emp_mobilenumber: ["9123456780"] },
+  { emp_id: 3, emp_name: "Rahul Verma", emp_address: "Bangalore", emp_DOB: ISODate("1990-11-10T00:00:00Z"), emp_age: 33, emp_mobilenumber: ["9988776655", "9900112233"] },
+  { emp_id: 4, emp_name: "Sunita Patel", emp_address: "Ahmedabad", emp_DOB: ISODate("1975-01-25T00:00:00Z"), emp_age: 48, emp_mobilenumber: ["9876001122"] },
+  { emp_id: 5, emp_name: "Ramesh Kumar", emp_address: "Chennai", emp_DOB: ISODate("1982-09-05T00:00:00Z"), emp_age: 41, emp_mobilenumber: ["9123456799"] }
+])
+
+// 1. Use unwind command to show employees whose mobile number 
+db.emp_personal_details.aggregate([
+  { $unwind: "$emp_mobilenumber" }
+])
+
+// 2. Use skip command to skip first 3 records and display the rest from emp_personal_details
+db.emp_personal_details.find().skip(3)
+
+// 3. Use limit command to show only first 4 records from emp_personal_details
+db.emp_personal_details.find().limit(4)

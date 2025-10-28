@@ -1,0 +1,18 @@
+// Use database
+use restaurantDB
+
+// Insert sample records
+db.restaurants.insertMany([
+  { restaurant_id: 1, name: "Bronx Diner", borough: "Bronx", cuisine: "American", grades: [{ date: "2024-01-10", grade: "A", score: 90 }] },
+  { restaurant_id: 2, name: "Chinese Delight", borough: "Bronx", cuisine: "Chinese", grades: [{ date: "2024-02-15", grade: "B", score: 85 }] },
+  { restaurant_id: 3, name: "Italian Bistro", borough: "Bronx", cuisine: "Italian", grades: [{ date: "2024-03-20", grade: "A", score: 88 }] },
+  { restaurant_id: 4, name: "Queens Grill", borough: "Queens", cuisine: "American", grades: [{ date: "2024-04-25", grade: "A", score: 92 }] }
+])
+
+// Find restaurants in Bronx serving American or Chinese cuisine (all fields shown)
+db.restaurants.find(
+  { 
+    borough: "Bronx",
+    cuisine: { $in: ["American", "Chinese"] }
+  }
+)

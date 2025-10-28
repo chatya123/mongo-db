@@ -1,0 +1,30 @@
+# 1. Backup collections
+
+mongodump --db employee --collection emp_personal_details --out backup/
+mongodump --db employee --collection emp_professional_details --out backup/
+
+
+
+# 2. Delete some records (run in mongo shell)
+
+use employee
+
+db.emp_personal_details.deleteMany({ emp_id: { $in: [1, 2] } })
+db.emp_professional_details.deleteMany({ emp_id: { $in: [1, 2] } })
+
+
+
+
+# 3. Restore collections from backup (run in terminal)
+
+mongorestore --db employee --collection emp_personal_details backup/employee/emp_personal_details.bson
+mongorestore --db employee --collection emp_professional_details backup/employee/emp_professional_details.bson
+
+
+
+# 4. Export collections to CSV and JSON (run in terminal)
+
+mongoexport --db employee --collection emp_personal_details --type=csv --fields emp_id,emp_name,emp_address,emp_DOB,emp_age,emp_mobilenumber --out emp_personal_details.csv
+
+mongoexport --db employee --collection emp_personal_details --out emp_personal_details.json
+
